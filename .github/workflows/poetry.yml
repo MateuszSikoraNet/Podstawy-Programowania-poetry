@@ -1,0 +1,35 @@
+name: pyproject.toml (Poetry)
+
+on: [push, pull_request]
+
+jobs:
+  constraints:
+    name: Poetry version constraints (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13", "3.14"]
+    container:
+      image: python:${{ matrix.python-version }}-slim
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pytest packaging
+      - run: pytest -v tests
+
+  install:
+    name: poetry install + run (Python ${{ matrix.python-version }})
+    needs: constraints
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13", "3.14"]
+    container:
+      image: python:${{ matrix.python-version }}-slim
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install "poetry>=2,<3"
+      - run: poetry check --lock
+      - run: poetry install --only main
+      - run: poetry run python src/main.py --name CI
