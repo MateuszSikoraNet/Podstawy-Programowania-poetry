@@ -1,0 +1,65 @@
+[project]
+name = "podstawy-programowania-poetry"
+version = "1.0.0"
+description = "Ćwiczenia z zarządzania zależnościami w Poetry."
+requires-python = ">=3.12,<3.15"
+# Dependencies are declared below in [tool.poetry.dependencies] (Poetry's own constraint syntax),
+# so they are "dynamic" from the point of view of the [project] table.
+dynamic = ["dependencies"]
+
+[tool.poetry]
+# This repository is not a library to publish - Poetry only manages its dependencies.
+package-mode = false
+
+# ---------------------------------------------------------------------------------------------
+# YOUR TASK: add the 11 packages below with `poetry add "<package>@<constraint>"`.
+# Do not edit [tool.poetry.dependencies] by hand - `poetry add` writes the constraint there,
+# updates poetry.lock and installs the package in one go.
+#
+# CI runs on Python 3.12, 3.13 and 3.14 - pick versions that have wheels for all of them.
+# Check available versions with: pip index versions <package>  or  https://pypi.org/project/<package>/#history
+#
+# 1. requests - any version, the wildcard constraint "*"
+#    note: use "requests=*" - with "@*" Poetry treats * as a path
+#
+# 2. pydantic - exact version written WITHOUT any operator (in Poetry "1.2.3" means "==1.2.3")
+#    hint: must be 2.x (the code uses model_dump()), 2.12 or newer (older ones have no wheels for Python 3.14)
+#
+# 3. numpy - exclude one specific version with the != operator
+#    hint: exclude any single release, e.g. one from the 1.26.x or 2.x line
+#
+# 4. pandas - upper bound inclusive with the <= operator
+#    hint: 2.3.3 or newer (older ones have no wheels for Python 3.14)
+#
+# 5. rich - lower bound inclusive with the >= operator
+#    hint: something from the 13.x line works fine
+#
+# 6. click - upper bound exclusive with the < operator
+#    hint: stay below the next major version (current releases are 8.x)
+#
+# 7. PyYAML - lower bound exclusive with the > operator
+#    hint: the 6.0.x line. Note that ">" excludes the version you write
+#
+# 8. Jinja2 - tilde requirement with the ~ operator (e.g. ~X.Y)
+#    hint: the 3.1 line. ~3.1 means >=3.1,<3.2
+#
+# 9. python-dateutil - caret requirement with the ^ operator (e.g. ^X.Y)
+#    hint: the 2.x line, at least 2.9. ^2.9 means >=2.9,<3.0
+#
+# 10. tabulate - wildcard mask .* (e.g. X.Y.*)
+#    hint: the 0.9 line
+#
+# 11. colorama - combine several constraints separated by a comma , (e.g. a lower and an upper bound)
+#    hint: at least 0.4.6 (the code uses just_fix_windows_console()) and below 1
+# ---------------------------------------------------------------------------------------------
+[tool.poetry.dependencies]
+
+[tool.poetry.group.dev.dependencies]
+# Tools needed only for development (tests) - a separate dependency group.
+# Do not touch it, the tests count only the packages from [tool.poetry.dependencies].
+pytest = ">=8"
+packaging = ">=24"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
